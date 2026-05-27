@@ -1,4 +1,5 @@
-# Maintainer: John Bergqvist <johnlbergqvist@gmail.com>
+# Historical
+# Contributor: John Bergqvist <johnlbergqvist@gmail.com>
 # Contributor: James Bunton <jamesbunton@delx.net.au>
 # Contributor: Taijian <taijian@posteo.de>
 # Contributor: Jonathan Conder <jonno.conder@gmail.com>
@@ -8,7 +9,7 @@
 # Contributor: dorphell <dorphell@archlinux.org>
 
 pkgname=mythtv-git
-pkgver=36.0.r13.gababe58
+pkgver=36.0.r25.gd75e183
 pkgrel=1
 pkgdesc="A Homebrew PVR project (Stable '-fixes' branch)"
 arch=('x86_64')
@@ -77,7 +78,7 @@ optdepends=(
     'python-requests: Python bindings'
     'python-requests-cache: TV metadata caching (tvmaze/ttvdb scrapers)'
 )
-options=(!lto)
+#options=(!lto)
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
 source=(
@@ -107,6 +108,10 @@ build() {
 
   ARCH="${CARCH/_/-}"
   ./configure --prefix=/usr \
+	      --compile-type=release \
+	      --disable-debug \
+	      --enable-lto \
+	      --enable-vulkan \
               --cpu="$ARCH" \
               --enable-libmp3lame \
               --enable-libvpx \
