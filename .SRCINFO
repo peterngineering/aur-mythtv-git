@@ -1,7 +1,7 @@
 pkgbase = mythtv-git
 	pkgdesc = A Homebrew PVR project (Stable '-fixes' branch)
-	pkgver = 36.0.r13.gababe58
-	pkgrel = 1
+	pkgver = 35.0.r55.gcf1312c
+	pkgrel = 3
 	url = https://www.mythtv.org/
 	arch = x86_64
 	license = GPL
@@ -43,7 +43,6 @@ pkgbase = mythtv-git
 	depends = libxrandr
 	depends = libzip
 	depends = qt5-script
-	depends = qt5-webengine
 	depends = soundtouch
 	depends = taglib
 	depends = x264
@@ -64,8 +63,7 @@ pkgbase = mythtv-git
 	optdepends = python-requests-cache: TV metadata caching (tvmaze/ttvdb scrapers)
 	provides = mythtv
 	conflicts = mythtv
-	options = !lto
-	source = git+https://github.com/MythTV/mythtv#branch=fixes/36
+	source = git+https://github.com/MythTV/mythtv#branch=fixes/35
 	source = mythbackend.service
 	source = mythtv.desktop
 	source = mythtv.png

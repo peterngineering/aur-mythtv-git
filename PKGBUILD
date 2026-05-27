@@ -1,4 +1,6 @@
-# Maintainer: John Bergqvist <johnlbergqvist@gmail.com>
+# Maintainer: Pete Rngineer peterngineering@proton.me
+
+# Contributor: John Bergqvist <johnlbergqvist@gmail.com>
 # Contributor: James Bunton <jamesbunton@delx.net.au>
 # Contributor: Taijian <taijian@posteo.de>
 # Contributor: Jonathan Conder <jonno.conder@gmail.com>
@@ -8,8 +10,8 @@
 # Contributor: dorphell <dorphell@archlinux.org>
 
 pkgname=mythtv-git
-pkgver=36.0.r13.gababe58
-pkgrel=1
+pkgver=35.0.r55.gcf1312c
+pkgrel=3
 pkgdesc="A Homebrew PVR project (Stable '-fixes' branch)"
 arch=('x86_64')
 url="https://www.mythtv.org/"
@@ -35,7 +37,6 @@ depends=(
     'libxrandr'
     'libzip'
     'qt5-script'
-    'qt5-webengine'
     'soundtouch'
     'taglib'
     'x264'
@@ -77,11 +78,11 @@ optdepends=(
     'python-requests: Python bindings'
     'python-requests-cache: TV metadata caching (tvmaze/ttvdb scrapers)'
 )
-options=(!lto)
+# options=(!lto)
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
 source=(
-    "git+https://github.com/MythTV/mythtv#branch=fixes/36"
+    "git+https://github.com/MythTV/mythtv#branch=fixes/35"
     'mythbackend.service'
     'mythtv.desktop'
     'mythtv.png'
@@ -107,6 +108,10 @@ build() {
 
   ARCH="${CARCH/_/-}"
   ./configure --prefix=/usr \
+	      --compile-type=release \
+	      --disable-debug \
+	      --enable-lto \
+	      --enable-vulkan \
               --cpu="$ARCH" \
               --enable-libmp3lame \
               --enable-libvpx \
